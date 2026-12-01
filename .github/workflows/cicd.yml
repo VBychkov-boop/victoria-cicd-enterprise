@@ -27,7 +27,7 @@ jobs:
         run: terraform fmt -check -recursive
 
       - name: Initialize
-        run: terraform init -input=false
+        run: terraform init -input=false -backend-config="path=cicd-enterprise-build.tfstate"
 
       - name: Validate configuration
         run: terraform validate -no-color
