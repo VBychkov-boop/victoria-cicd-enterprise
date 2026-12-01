@@ -59,3 +59,5 @@ jobs:
 
       - name: Apply
         run: terraform apply -auto-approve -input=false -no-color
+      - name: Smoke tests
+        run: bash tests/smoke.sh victoria
