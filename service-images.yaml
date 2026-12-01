@@ -1,0 +1,20 @@
+services:
+  gitea:
+    image: gitea/gitea
+    ports: [3000]
+  apache:
+    image: httpd
+    ports: [80]
+
+windows:
+  profiles:
+    win11:
+      version: "11"
+      min_ram_mb: 2048
+      min_cpus: 2
+    win2025:
+      version: "2025"
+      min_ram_mb: 2048
+      min_cpus: 2
+  rules:
+    no_kvm_for_services: true

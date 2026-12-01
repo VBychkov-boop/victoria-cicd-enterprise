@@ -30,3 +30,11 @@ jobs:
 
       - name: Validate configuration
         run: terraform validate -no-color
+
+      - name: Plan
+        run: |
+          terraform plan -out=tfplan -input=false -no-color
+          terraform show -json tfplan > plan.json
+
+      - name: Policy check
+        run: bash policies/check-plan.sh plan.json service-images.yaml
