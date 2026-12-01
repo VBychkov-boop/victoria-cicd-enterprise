@@ -5,6 +5,7 @@ on:
     branches: [cicd-enterprise]
   pull_request:
     branches: [cicd-enterprise]
+  workflow_dispatch:
 
 env:
   TF_VAR_student_name: "victoria"
@@ -38,3 +39,23 @@ jobs:
 
       - name: Policy check
         run: bash policies/check-plan.sh plan.json service-images.yaml
+
+  deploy:
+    runs-on: [self-hosted, local]
+    needs: check
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.0"
+          terraform_wrapper: false
+
+      - name: Initialize
+        run: terraform init -input=false
+
+      - name: Apply
+        run: terraform apply -auto-approve -input=false -no-color
