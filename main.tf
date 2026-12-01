@@ -5,8 +5,11 @@ terraform {
       version = "~> 3.0"
     }
   }
-}
 
+  backend "local" {
+    path = "/home/victoria-adm/cicd-enterprise-build.tfstate"
+  }
+}
 provider "docker" {}
 
 variable "student_name" {
