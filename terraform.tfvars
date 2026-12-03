@@ -23,6 +23,6 @@ vms = {
   "victoria-win2025" = {
     os          = "win2025"
     rdp_port    = 4004
-    viewer_port = 4005
+    viewer_port = 4006
   }
 }
