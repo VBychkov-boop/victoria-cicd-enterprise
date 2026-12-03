@@ -1,0 +1,4 @@
+  gitea:
+    image: gitea/gitea
+  apache:
+    image: httpd
