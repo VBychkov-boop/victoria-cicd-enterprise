@@ -57,6 +57,12 @@ jobs:
       - name: Initialize
         run: terraform init -input=false
 
+      - name: Clean stuck containers 
+        run: |
+          docker rm -f victoria-win2025 2>/dev/null || true
+          sleep 2
+
+
       - name: Apply
         run: terraform apply -auto-approve -input=false -no-color
       - name: Smoke tests
