@@ -26,3 +26,4 @@ vms = {
     viewer_port = 4006
   }
 }
+# Lesson 6 PR test
